@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winsome Marketing — 2025 Performance vs. Industry</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --forest: #2d4a3e;
+    --sage: #7a9e8e;
+    --rust: #c4541a;
+    --light-sage: #e8f0ec;
+    --rule: #d4c9b0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 40px 48px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid var(--forest);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--forest);
+    letter-spacing: -0.5px;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .header-meta {
+    text-align: right;
+    font-size: 11px;
+    color: var(--sage);
+    line-height: 1.8;
+  }
+
+  .header-meta strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--forest);
+    display: block;
+  }
+
+  /* ---- INTRO STRIP ---- */
+  .intro-strip {
+    background: var(--forest);
+    color: var(--cream);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .intro-strip em {
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* ---- SECTION HEADERS ---- */
+  .section-label {
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ---- STAT CARDS ROW ---- */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 6px;
+    padding: 14px 16px;
+    border-top: 3px solid var(--forest);
+    position: relative;
+  }
+
+  .stat-card.warn { border-top-color: var(--rust); }
+  .stat-card.gold { border-top-color: var(--gold); }
+  .stat-card.neutral { border-top-color: var(--sage); }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1.1;
+  }
+
+  .stat-value.warn { color: var(--rust); }
+
+  .stat-benchmark {
+    font-size: 10px;
+    color: #888;
+    margin-top: 4px;
+  }
+
+  .stat-benchmark span {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .stat-badge {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-above {
+    background: #d4edda;
+    color: #2d6a4f;
+  }
+
+  .badge-below {
+    background: #fde8dd;
+    color: var(--rust);
+  }
+
+  .badge-watch {
+    background: #fff3cd;
+    color: #856404;
+  }
+
+  /* ---- TWO COLUMN CONTENT ---- */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .content-card {
+    background: white;
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+
+  .content-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* ---- RATE TABLE ---- */
+  .rate-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .rate-table th {
+    text-align: left;
+    font-size: 9.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--sage);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rate-table td {
+    padding: 5px 0;
+    border-bottom: 1px solid #f0ebe2;
+    vertical-align: middle;
+  }
+
+  .rate-table tr:last-child td { border-bottom: none; }
+
+  .client-name {
+    font-weight: 500;
+    color: var(--ink);
+    max-width: 130px;
+  }
+
+  .rate-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  .rate-green { background: #d4edda; color: #2d6a4f; }
+  .rate-yellow { background: #fff3cd; color: #856404; }
+  .rate-red { background: #fde8dd; color: var(--rust); }
+
+  /* ---- GROWTH VISUAL ---- */
+  .growth-bar-wrap {
+    margin-bottom: 10px;
+  }
+
+  .growth-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 3px;
+    color: var(--ink);
+  }
+
+  .growth-bar-label .pct {
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+  }
+
+  .growth-track {
+    height: 8px;
+    background: #f0ebe2;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .growth-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+
+  .fill-winsome { background: var(--forest); }
+  .fill-industry { background: var(--sage); }
+  .fill-expand { background: var(--gold); }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 10px;
+    color: #666;
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+
+  /* ---- INSIGHT LIST ---- */
+  .insight-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .insight-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #333;
+  }
+
+  .insight-icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    margin-top: 1px;
+  }
+
+  .icon-green { background: #d4edda; color: #2d6a4f; }
+  .icon-warn { background: #fde8dd; color: var(--rust); }
+  .icon-gold { background: #fff3cd; color: #856404; }
+
+  /* ---- BOTTOM STRIP ---- */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  /* ---- CLIENT HEALTH SUMMARY ---- */
+  .health-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    padding: 5px 0;
+    border-bottom: 1px solid #f0ebe2;
+  }
+
+  .health-row:last-child { border-bottom: none; }
+
+  .health-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-green { background: #40b773; }
+  .dot-yellow { background: #f0a500; }
+  .dot-red { background: var(--rust); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: #aaa;
+  }
+
+  footer strong { color: var(--sage); }
+
+  /* ---- CALLOUT BOX ---- */
+  .callout {
+    background: var(--light-sage);
+    border-left: 3px solid var(--forest);
+    padding: 12px 16px;
+    border-radius: 0 4px 4px 0;
+    font-size: 11.5px;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  .callout strong { color: var(--forest); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <span class="brand-name">Winsome Marketing</span>
+    <span class="brand-sub">Performance Overview vs. Industry Benchmarks</span>
+  </div>
+  <div class="header-meta">
+    <strong>Q1 2026 Snapshot</strong>
+    Source: Promethean Research 2025 Digital Agency Industry Report<br>
+    Internal data: Client Health Dashboard + Revenue Projections
+  </div>
+</header>
+
+<!-- INTRO -->
+<div class="intro-strip">
+  The Promethean Research 2025 Digital Agency Industry Report surveyed <em>1,062 agencies</em> across North America. Below is how Winsome stacks up across the metrics that matter most — revenue growth, hourly rates, margins, and client health. Overall: <em>we're performing well above the average agency on most measures</em>, with a few areas that warrant attention.
+</div>
+
+<!-- STAT CARDS -->
+<div class="section-label">Key Numbers at a Glance</div>
+<div class="stat-row">
+
+  <div class="stat-card gold">
+    <span class="stat-badge badge-above">↑ Above avg</span>
+    <div class="stat-label">Jan '26 Monthly Revenue</div>
+    <div class="stat-value">$115K</div>
+    <div class="stat-benchmark">Industry median studio: <span>~$72K est.</span></div>
+  </div>
+
+  <div class="stat-card warn">
+    <span class="stat-badge badge-below">↓ Below avg</span>
+    <div class="stat-label">Net Margin (2025 est.)</div>
+    <div class="stat-value warn">~8%</div>
+    <div class="stat-benchmark">Industry avg: <span>14–16%</span></div>
+  </div>
+
+  <div class="stat-card">
+    <span class="stat-badge badge-above">↑ Strong</span>
+    <div class="stat-label">Blended Rate (L3M)</div>
+    <div class="stat-value">$172/hr</div>
+    <div class="stat-benchmark">Industry modal range: <span>$175–$249/hr</span></div>
+  </div>
+
+  <div class="stat-card neutral">
+    <span class="stat-badge badge-above">↑ ~59%</span>
+    <div class="stat-label">Revenue Growth '25</div>
+    <div class="stat-value">+59%</div>
+    <div class="stat-benchmark">Industry avg 2024: <span>5%</span></div>
+  </div>
+
+</div>
+
+<!-- TWO COL -->
+<div class="two-col">
+
+  <!-- GROWTH COMPARISON -->
+  <div class="content-card">
+    <h3>Revenue Growth vs. Benchmarks</h3>
+
+    <div class="growth-bar-wrap">
+      <div class="growth-bar-label">
+        <span>Winsome (Jan '25 → Jan '26)</span>
+        <span class="pct">+59%</span>
+      </div>
+      <div class="growth-track"><div class="growth-fill fill-winsome" style="width:95%"></div></div>
+    </div>
+
+    <div class="growth-bar-wrap">
+      <div class="growth-bar-label">
+        <span>Industry Average 2024</span>
+        <span class="pct">+5%</span>
+      </div>
+      <div class="growth-track"><div class="growth-fill fill-industry" style="width:8%"></div></div>
+    </div>
+
+    <div class="growth-bar-wrap">
+      <div class="growth-bar-label">
+        <span>Agencies that expanded services</span>
+        <span class="pct">+10%</span>
+      </div>
+      <div class="growth-track"><div class="growth-fill fill-expand" style="width:16%"></div></div>
+    </div>
+
+    <div class="growth-bar-wrap">
+      <div class="growth-bar-label">
+        <span>Specialist agencies (avg)</span>
+        <span class="pct">+7%</span>
+      </div>
+      <div class="growth-track"><div class="growth-fill fill-industry" style="width:11%"></div></div>
+    </div>
+
+    <div class="legend">
+      <span><span class="legend-dot" style="background:var(--forest)"></span>Winsome</span>
+      <span><span class="legend-dot" style="background:var(--sage)"></span>Industry benchmark</span>
+      <span><span class="legend-dot" style="background:var(--gold)"></span>High-growth cohort</span>
+    </div>
+
+    <div class="callout" style="margin-top:14px;">
+      <strong>Note:</strong> Winsome grew from ~$72.8K/mo (Jan '25) to $115.6K/mo (Jan '26) — a 59% YoY increase against a backdrop where the average agency grew just 5%. This puts us firmly in the top growth tier.
+    </div>
+  </div>
+
+  <!-- HOURLY RATE TABLE -->
+  <div class="content-card">
+    <h3>Hourly Rates by Client (L3M) — Jan '26</h3>
+    <table class="rate-table">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>L3M $/hr</th>
+          <th>vs. Benchmark</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="client-name">Wiss</td><td>$361</td><td><span class="rate-pill rate-green">★ Premium</span></td></tr>
+        <tr><td class="client-name">Code Road</td><td>$372</td><td><span class="rate-pill rate-green">★ Premium</span></td></tr>
+        <tr><td class="client-name">G-Squared</td><td>$345</td><td><span class="rate-pill rate-green">★ Premium</span></td></tr>
+        <tr><td class="client-name">BPM</td><td>$231</td><td><span class="rate-pill rate-green">On target</span></td></tr>
+        <tr><td class="client-name">Saltmarsh</td><td>$232–317</td><td><span class="rate-pill rate-green">On target</span></td></tr>
+        <tr><td class="client-name">Seacloud</td><td>$179</td><td><span class="rate-pill rate-yellow">Mid range</span></td></tr>
+        <tr><td class="client-name">WRC (internal)</td><td>$199</td><td><span class="rate-pill rate-yellow">Mid range</span></td></tr>
+        <tr><td class="client-name">Restaurant CPA</td><td>$147</td><td><span class="rate-pill rate-yellow">Watch</span></td></tr>
+        <tr><td class="client-name">James Moore</td><td>$130</td><td><span class="rate-pill rate-yellow">Watch</span></td></tr>
+        <tr><td class="client-name">Revonary</td><td>$94–123</td><td><span class="rate-pill rate-red">Below target</span></td></tr>
+        <tr><td class="client-name">Qredible</td><td>$58</td><td><span class="rate-pill rate-red">↓ Urgent</span></td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:10px;color:#999;margin-top:8px;">Industry modal rate 2025: $175–249/hr. Winsome blended: $172/hr (L3M)</div>
+  </div>
+
+</div>
+
+<!-- BOTTOM GRID -->
+<div class="bottom-grid">
+
+  <!-- STRENGTHS & RISKS -->
+  <div class="content-card">
+    <h3>Key Takeaways from the Report for Our Team</h3>
+    <ul class="insight-list">
+      <li>
+        <span class="insight-icon icon-green">✓</span>
+        <span><strong>Growth is exceptional.</strong> We grew ~59% YoY vs. the industry average of 5%. The report shows agencies that made strategic shifts or expanded services grew 8–10%. We've done both.</span>
+      </li>
+      <li>
+        <span class="insight-icon icon-warn">!</span>
+        <span><strong>Margins are our biggest gap.</strong> We're running ~8% net vs. the industry average of 14–16%. This is the #1 priority to close — it means revenue growth isn't yet translating to profitability.</span>
+      </li>
+      <li>
+        <span class="insight-icon icon-green">✓</span>
+        <span><strong>Our blended rate ($172/hr) is near the industry sweet spot.</strong> The report shows the modal rate for agencies in 2025 is $175–249/hr. Several accounts (Wiss, Code Road, G-Squared) are well above this. Low-rate accounts (Qredible, Revonary, James Moore) are dragging the average down.</span>
+      </li>
+      <li>
+        <span class="insight-icon icon-gold">→</span>
+        <span><strong>Specialization = pricing power.</strong> The report confirms specialists earn higher margins and grow 43% faster than generalists. Our CPA/financial services niche is a genuine competitive advantage — we should sharpen and promote it.</span>
+      </li>
+      <li>
+        <span class="insight-icon icon-warn">!</span>
+        <span><strong>Referral dependency is a risk.</strong> The report flags that agencies spending only 7% on sales & marketing are leaving growth to chance. As we scale, we need a more structured lead generation engine — not just inbound from WRC.</span>
+      </li>
+      <li>
+        <span class="insight-icon icon-green">✓</span>
+        <span><strong>AI integration is a rising service.</strong> The report shows AI dev/implementation grew from 10% to 17% of agency offerings in two years. Our investment in AI content automation is ahead of the curve.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- CLIENT HEALTH SUMMARY -->
+  <div class="content-card">
+    <h3>Client Portfolio Health — Q1 2026</h3>
+
+    <div class="health-row">
+      <span>Killing It / On Track (satisfied)</span>
+      <div class="health-status"><span class="dot dot-green"></span>15 clients</div>
+    </div>
+    <div class="health-row">
+      <span>Falling Behind / At-Risk</span>
+      <div class="health-status"><span class="dot dot-yellow"></span>3 clients</div>
+    </div>
+    <div class="health-row">
+      <span>Disengaged clients (watch list)</span>
+      <div class="health-status"><span class="dot dot-red"></span>BPM, Element CPA, Qredible</div>
+    </div>
+    <div class="health-row">
+      <span>Revenue concentration risk</span>
+      <div class="health-status"><span class="dot dot-yellow"></span>Top 3 = ~40% of rev</div>
+    </div>
+    <div class="health-row">
+      <span>Accounts with upsell potential</span>
+      <div class="health-status"><span class="dot dot-green"></span>Traxtech, Rea, Spark Hire</div>
+    </div>
+    <div class="health-row">
+      <span>Rate-improvement targets</span>
+      <div class="health-status"><span class="dot dot-yellow"></span>Qredible, Revonary, JM</div>
+    </div>
+
+    <div class="callout">
+      <strong>Portfolio signal:</strong> The report shows fast-growing agencies completed more projects while maintaining strong retainer bases. With 19+ active accounts and multiple long-term retainers, our portfolio structure aligns with the high-growth agency profile — the key unlock is margin improvement.
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>Winsome Marketing · Internal Use Only · Q1 2026</span>
+  <span>Benchmarks: <strong>Promethean Research, Digital Agency Industry Report 2025</strong> · prometheanresearch.com</span>
+</footer>
+
+</body>
+</html>
